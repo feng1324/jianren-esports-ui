@@ -1,0 +1,24 @@
+/* ===== 三角洲行动 实景图融合 ===== */
+.hero{
+  background-image:
+    linear-gradient(90deg,rgba(7,10,6,.96) 0%,rgba(7,10,6,.82) 46%,rgba(7,10,6,.28) 100%),
+    url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XTnNb2nsJoWZncxLOH2cadp9nre");
+  background-size:cover;
+  background-position:center 28%;
+  background-repeat:no-repeat;
+}
+.hero-kicker,.hero-title,.hero-pills,.hero > .sub{position:relative;z-index:1;}
+.hero::after{display:none;}
+.weapp-screen .svc-card{overflow:hidden;padding-bottom:0;}
+.weapp-screen .svc-card::after{
+  content:"";
+  display:block;
+  height:92px;
+  margin:12px -14px 0;
+  background:
+    linear-gradient(180deg,rgba(10,12,9,.1),rgba(10,12,9,.55)),
+    url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A2ACb1yLgobvuaxaUrVcJ0lJnkd") center 42%/cover no-repeat;
+  border-top:1px solid rgba(190,255,60,.26);
+  position:relative;
+}
+.weapp-screen .svc-card::before{z-index:2;}
