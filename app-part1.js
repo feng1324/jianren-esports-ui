@@ -42,39 +42,41 @@ function slotsOfDay(idx){
   });
 }
 
-const SERVICE = {
-  _id: 'svc_delta_team',
-  title: '三角洲行动 组队护航（一场）',
-  price_fen: 4900,
-  duration_min: 50,
-  includes: ['同局护航', '撤离路线指挥', '装备与点位建议'],
-  excludes: ['代登录账号', '代打排位', '账号托管'],
-};
+const SERVICES = [
+  { _id: 'svc_delta_33', title: '三角洲行动 3×3 安全箱任务（33）', price_fen: 9900, duration_min: 60,
+    includes: ['3×3 任务路线规划', '同局跟车推进', '收集者 / 命运契约协助'],
+    excludes: ['索要账号密码', '外挂脚本', '代登录操作'] },
+  { _id: 'svc_delta_loot', title: '三角洲行动 跑刀摸金（一场）', price_fen: 3900, duration_min: 60,
+    includes: ['跑刀进图路线', '保险箱点位', '撤离掩护'],
+    excludes: ['上号代登录', '外挂脚本', '账号托管'] },
+];
+const SERVICE = SERVICES[0];
+function curSvc(){ return SERVICES.find(s => s._id === state.serviceId) || SERVICES[0]; }
 
 const ORDERS = [
-  { order_no: 'JR26121718451203', status: 'SCHEDULED', start_at: DAYS[1].date + ' 20:00', amount_fen: 4900, remark: '想练一下港口地图的撤离路线', title: SERVICE.title },
-  { order_no: 'JR26121718223309', status: 'WAIT_ACCEPT_SLOT', start_at: DAYS[2].date + ' 20:00', amount_fen: 4900, remark: '', title: SERVICE.title },
-  { order_no: 'JR26121719004422', status: 'PENDING_PAY', start_at: DAYS[3].date + ' 21:00', amount_fen: 4900, remark: '', title: SERVICE.title, pay_deadline: Date.now() + 14 * 60 * 1000 + 32000 },
-  { order_no: 'JR26121619304521', status: 'WAIT_ACCEPT', start_at: DAYS[0].date + ' 20:00', amount_fen: 4900, remark: '第一次玩，求带', title: SERVICE.title },
-  { order_no: 'JR26121517552018', status: 'DONE', start_at: ymd(new Date(Date.now() - 2 * 86400000)) + ' 21:00', amount_fen: 4900, remark: '', title: SERVICE.title },
-  { order_no: 'JR26121416301177', status: 'REFUNDED', start_at: ymd(new Date(Date.now() - 3 * 86400000)) + ' 20:00', amount_fen: 4900, remark: '', title: SERVICE.title },
+  { order_no: 'JR26121718451203', status: 'SCHEDULED', start_at: DAYS[1].date + ' 20:00', amount_fen: 9900, remark: '想推进 3×3 收集者阶段', title: SERVICES[0].title },
+  { order_no: 'JR26121718223309', status: 'WAIT_ACCEPT_SLOT', start_at: DAYS[2].date + ' 20:00', amount_fen: 3900, remark: '', title: SERVICES[1].title },
+  { order_no: 'JR26121719004422', status: 'PENDING_PAY', start_at: DAYS[3].date + ' 21:00', amount_fen: 9900, remark: '', title: SERVICES[0].title, pay_deadline: Date.now() + 14 * 60 * 1000 + 32000 },
+  { order_no: 'JR26121619304521', status: 'WAIT_ACCEPT', start_at: DAYS[0].date + ' 20:00', amount_fen: 3900, remark: '第一次跑刀，求带撤离', title: SERVICES[1].title },
+  { order_no: 'JR26121517552018', status: 'DONE', start_at: ymd(new Date(Date.now() - 2 * 86400000)) + ' 21:00', amount_fen: 9900, remark: '', title: SERVICES[0].title },
+  { order_no: 'JR26121416301177', status: 'REFUNDED', start_at: ymd(new Date(Date.now() - 3 * 86400000)) + ' 20:00', amount_fen: 3900, remark: '', title: SERVICES[1].title },
 ];
 
 const ADMIN_ORDERS = [
-  { order_no: 'JR26121718223309', status: 'WAIT_ACCEPT_SLOT', start_at: DAYS[1].date + ' 20:00', amount_fen: 4900, remark: '想练一下港口地图的撤离路线', title: SERVICE.title, openid: 'oX7d5wY2kQ9sA1bC3dE5fG7hI9jK', logs: [
+  { order_no: 'JR26121718223309', status: 'WAIT_ACCEPT_SLOT', start_at: DAYS[1].date + ' 20:00', amount_fen: 3900, remark: '零号大坝跑刀路线', title: SERVICES[1].title, openid: 'oX7d5wY2kQ9sA1bC3dE5fG7hI9jK', logs: [
     { from: '创建', to: '待确认收款', actor: 'CUSTOMER', reason: '下单' },
     { from: 'PENDING_PAY', to: 'WAIT_ACCEPT_SLOT', actor: 'ADMIN', reason: '线下收款确认' },
   ]},
-  { order_no: 'JR26121718451203', status: 'SCHEDULED', start_at: DAYS[1].date + ' 20:00', amount_fen: 4900, remark: '', title: SERVICE.title, openid: 'oX7d5wY2kQ9sA1bC3dE5fG7hI9jK', logs: [
+  { order_no: 'JR26121718451203', status: 'SCHEDULED', start_at: DAYS[1].date + ' 20:00', amount_fen: 9900, remark: '', title: SERVICES[0].title, openid: 'oX7d5wY2kQ9sA1bC3dE5fG7hI9jK', logs: [
     { from: 'WAIT_ACCEPT_SLOT', to: 'SCHEDULED', actor: 'CUSTOMER', reason: '客户确认档期' },
   ]},
-  { order_no: 'JR26121720115566', status: 'SERVING', start_at: DAYS[0].date + ' 21:00', amount_fen: 4900, remark: '常玩零号大坝', title: SERVICE.title, openid: 'oQ2a8sD4fG6hJ8kL0zX2cV4bN6mM', logs: [
+  { order_no: 'JR26121720115566', status: 'SERVING', start_at: DAYS[0].date + ' 21:00', amount_fen: 9900, remark: '卡在收集者阶段', title: SERVICES[0].title, openid: 'oQ2a8sD4fG6hJ8kL0zX2cV4bN6mM', logs: [
     { from: 'SCHEDULED', to: 'SERVING', actor: 'ADMIN', reason: '开始服务' },
   ]},
-  { order_no: 'JR26121619304521', status: 'WAIT_ACCEPT', start_at: DAYS[0].date + ' 20:00', amount_fen: 4900, remark: '第一次玩，求带', title: SERVICE.title, openid: 'oQ2a8sD4fG6hJ8kL0zX2cV4bN6mM', proof_file_id: 'cloud://prod/proof/JR26121619304521.jpg', logs: [
+  { order_no: 'JR26121619304521', status: 'WAIT_ACCEPT', start_at: DAYS[0].date + ' 20:00', amount_fen: 3900, remark: '第一次跑刀，求带撤离', title: SERVICES[1].title, openid: 'oQ2a8sD4fG6hJ8kL0zX2cV4bN6mM', proof_file_id: 'cloud://prod/proof/JR26121619304521.jpg', logs: [
     { from: 'SERVING', to: 'WAIT_ACCEPT', actor: 'ADMIN', reason: '上传凭证并完成' },
   ]},
-  { order_no: 'JR26121719004422', status: 'PENDING_PAY', start_at: DAYS[3].date + ' 21:00', amount_fen: 4900, remark: '', title: SERVICE.title, openid: 'oM3n5bV7cX9zA1sD2fG4hJ6kL8pQ', logs: [
+  { order_no: 'JR26121719004422', status: 'PENDING_PAY', start_at: DAYS[3].date + ' 21:00', amount_fen: 9900, remark: '', title: SERVICES[0].title, openid: 'oM3n5bV7cX9zA1sD2fG4hJ6kL8pQ', logs: [
     { from: '创建', to: 'PENDING_PAY', actor: 'CUSTOMER', reason: '下单' },
   ]},
 ];
@@ -120,6 +122,7 @@ const TITLES = {
 const state = {
   page: 'home', history: [],
   homeDay: 0, homeSlot: null,
+  serviceId: SERVICES[0]._id,
   serviceDay: 0, serviceSlot: null,
   booking: { dayIdx: 1, time: '20:00', remark: '', agreed: false, ageChecked: false, paying: false },
   orderTab: '', orderNo: 'JR26121718451203',
