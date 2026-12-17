@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>疾刃电竞 · 小程序 UI 预览（暗夜电竞版）</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="mobile-bar">
+  <div class="mb-logo">刃</div>
+  <select id="mobileNav" aria-label="切换预览页面" onchange="openPage(this.value, false)"></select>
+</div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">刃</div>
+      <div>
+        <div class="brand-title">疾刃电竞 · UI 预览</div>
+        <div class="brand-sub">暗夜电竞主题 · Web 高保真还原</div>
+      </div>
+    </div>
+    <div class="theme-pill"><i></i>DARK ESPORTS THEME</div>
+    <div class="nav-group" id="navUser">
+      <div class="nav-label">用户端</div>
+    </div>
+    <div class="nav-group" id="navAdmin">
+      <div class="nav-label">接单台（无前端入口）</div>
+    </div>
+    <div class="panel">
+      <div class="panel-tip">
+        <b>说明：</b>界面与文案按 <code>miniprogram</code> 的 wxml / wxss 还原，采用示例数据与本地交互模拟，不连接云函数，不会产生真实订单与支付。<br>
+        <b>可点：</b>日期、时段、协议勾选、敏感词提示、订单卡片、评价评分、接单台操作按钮等。
+      </div>
+      <div class="swatches">
+        <span style="background:#0B0E13"></span>
+        <span style="background:#141922"></span>
+        <span style="background:#FF3B5C"></span>
+        <span style="background:linear-gradient(135deg,#FF7A6B,#C8102E)"></span>
+        <em>Midnight / Crimson</em>
+      </div>
+    </div>
+  </aside>
+
+  <main class="phone-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="statusbar">
+          <span>9:41</span>
+          <div class="sb-icons">
+            <div class="sb-bars"><i></i><i></i><i></i><i></i></div>
+            <span style="font-size:11px;">5G</span>
+            <div class="sb-batt"><i></i></div>
+          </div>
+        </div>
+        <div class="navbar">
+          <button class="nav-back hide" id="navBack" onclick="goBack()">‹</button>
+          <div class="nav-title" id="navTitle">疾刃电竞</div>
+          <div class="capsule"><span class="dots">···</span><span class="div"></span><span class="circle"></span></div>
+        </div>
+        <div class="weapp-screen" id="screen"></div>
+        <div class="tabbar" id="tabbar">
+          <button class="tab-item" id="tabHome" onclick="switchTab('home')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 15h3"/></svg>
+            <span>预约</span>
+          </button>
+          <button class="tab-item" id="tabMine" onclick="switchTab('mine')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>我的</span>
+          </button>
+        </div>
+        <div class="home-indicator"><i></i></div>
+        <div class="wx-toast" id="toast"></div>
+        <div class="wx-mask" id="modalMask">
+          <div class="wx-modal">
+            <div class="wx-modal-title" id="modalTitle"></div>
+            <div class="wx-modal-content" id="modalContent"></div>
+            <div class="wx-modal-btns">
+              <button onclick="closeModal()">取消</button>
+              <button class="primary" id="modalOk" onclick="confirmModal()">确定</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
