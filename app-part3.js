@@ -45,7 +45,7 @@ function pageDetail(){
     '<div class="card"><div class="row"><span class="h1">' + o.title + '</span><span class="tag ' + tagClass(o.status) + '">' + (STATUS_TEXT[o.status] || o.status) + '</span></div>' +
       '<div class="sub mt8">单号 ' + o.order_no + '</div><div class="hr"></div>' +
       '<div class="row"><span class="sub">预约时间</span><span>' + o.start_at + '</span></div>' +
-      '<div class="row mt8"><span class="sub">时长</span><span>' + SERVICE.duration_min + ' 分钟</span></div>' +
+      '<div class="row mt8"><span class="sub">时长</span><span>' + ((SERVICES.find(s => s.title === o.title) || SERVICES[0]).duration_min) + ' 分钟</span></div>' +
       '<div class="row mt8"><span class="sub">金额</span><span class="price">¥' + fen2yuan(o.amount_fen) + '</span></div>' +
       (o.remark ? '<div class="row mt8"><span class="sub">备注</span><span class="remark">' + esc(o.remark) + '</span></div>' : '') +
     '</div>' + extra + '<div class="actions">' + (actions || '<div class="sub" style="text-align:center;padding:14px 0">该订单已结束</div>') + '</div></div>';
@@ -95,7 +95,7 @@ function submitReview(){ toast('已提交'); }
 function pageAgreement(){
   return '<div class="page">' +
     '<div class="card"><div class="h2">服务协议</div>' +
-      '<div class="p">一、服务内容：本小程序提供游戏组队陪练与护航时段的预约服务。服务过程中由用户本人操作游戏账号，服务提供者仅在同一局内提供配合与指导。</div>' +
+      '<div class="p">一、服务内容：本小程序提供《三角洲行动》3×3 安全箱任务（33）与跑刀摸金的组队跟车预约服务。33 任务由服务提供者同局协助推进任务路线、收集者与命运契约；跑刀由服务提供者同局带跑低配进图、保险箱点位与撤离掩护。服务过程中由用户本人操作游戏账号，服务提供者不代登录、不代操作账号。</div>' +
       '<div class="p">二、账号安全：本服务不需要、也不接受用户的账号、密码、验证码。任何索要上述信息的行为均非本服务，请立即终止并举报。</div>' +
       '<div class="p">三、预约与支付：用户选择时段并支付后，服务提供者在 24 小时内确认档期；未确认的订单自动全额退款。</div>' +
       '<div class="p">四、取消与退款：开始时间 2 小时以上取消全额退款；2 小时以内取消需联系客服协商。服务未履约的，按原路全额退款。</div>' +
@@ -127,3 +127,4 @@ function pageAdminDashboard(){
     '</div>' +
     '<div class="note sub dash-note">只展示五个数，口径写死：今日单量=今日创建订单数；完单率=完成÷已支付；退款率=退款÷已支付；客单价=支付金额÷支付订单数；在途=未完成订单金额合计。</div></div>';
 }
+
